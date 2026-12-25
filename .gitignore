@@ -1,0 +1,8 @@
+public-demo/
+public-shared/
+.env*
+config.json
+supabase/.temp/
+supabase/.branches/
+__pycache__/
+*.pyc

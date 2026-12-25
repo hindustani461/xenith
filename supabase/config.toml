@@ -1,0 +1,6 @@
+project_id = "fasalmitra"
+
+[functions.fasal]
+# The handler checks every bearer token with Supabase Auth. This also supports
+# asymmetric signing keys that the legacy gateway verifier may not recognise.
+verify_jwt = false
