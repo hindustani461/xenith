@@ -81,8 +81,10 @@ function go(page='home',id='',keep=false){
  $('#alerts').textContent=''
  $('#alerts').classList.remove('error')
  document.documentElement.lang=t('en-IN','hi-IN')
+ document.body.classList.toggle("marketView",page==="market"&&!!me)
  header()
- const pages={home,shop,orders,offers,offer:offerPage,deal:dealPage,directory,storage:storagePage,guide:guidePage,admin:adminPage,about,signin:signInPage}
+ if(page==="market"&&me)marketHeader()
+ const pages={market,home,shop,orders,offers,offer:offerPage,deal:dealPage,directory,storage:storagePage,guide:guidePage,admin:adminPage,about,signin:signInPage}
  $('#main').innerHTML=me?(pages[page]||home)():signInPage()
  if(me&&page==='about')chart()
  if(me&&['home','guide'].includes(page))showWeather()
@@ -101,7 +103,7 @@ function navigation(){
 function header(){
  const tabs=me?navigation():[]
  const tab=['offer','deal'].includes(view)?(is('centre')?'home':'offers'):view
- const top=`<button type="button" class="brand" data-go="home">${logo}<span>Fasal<span>Mitra</span></span></button>`
+ const top=`<button type="button" class="brand" data-go="${me&&!cloud?'market':'home'}">${logo}<span>Fasal<span>Mitra</span></span></button>`
  const language=`<button class="row lang" data-go="language">${icon('globe')}${t('हिन्दी','English')}</button>`
  $('#top').innerHTML=`<div class="wrap line topbar">${top}
  ${tabs.length?`<nav class="nav" aria-label="Menu">${tabs.map(([id,en,hi,i])=>`<button class="${tab===id?'active':''}" data-go="${id}">${icon(i)}${t(en,hi)}</button>`).join('')}</nav>`:''}

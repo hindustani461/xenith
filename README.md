@@ -4,7 +4,7 @@ A mobile-first produce cooperative prototype for growers, collection centres, ho
 ## Run the panel demo
 
 1. Open **index.html** in a recent browser with JavaScript and site storage enabled. The downloaded file contains the whole demo. If a phone's file viewer shows a preview, use a browser or serve the file as described below.
-2. Start on Asha Devi's farmer home. Use the **account menu at the top right** to register with fictional details or switch roles. Inside a deal, **Continue as…** opens the same record for the other participant.
+2. On the market home page, choose Sell my harvest to open Asha Devi's farmer dashboard. Select the FasalMitra logo to return to the market. Ask Mitra provides rule-based dashboard shortcuts. Use the **account menu at the top right** to register with fictional details or switch roles. Inside a deal, **Continue as…** opens the same record for the other participant.
 3. Follow [the panel walkthrough](docs/Panel-guide.md). Use **Reset Demo Data** in the footer to clear this browser's local FasalMitra demo and restore initial stock. Close other demo tabs before a reset.
 
 For predictable browser storage, use a stable localhost address. In the extracted FasalMitra directory run the following with Python 3.

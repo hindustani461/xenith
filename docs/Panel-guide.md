@@ -1,6 +1,6 @@
 # FasalMitra panel walkthrough
 
-Allow about five minutes. Open **index.html** in a modern browser, or use the [localhost instructions](../README.md). Use one browser for the whole walkthrough. The top-right account menu switches roles. **Continue as…** switches to the other side of the current deal. These controls are for the local demo.
+Allow about five minutes. Open **index.html** in a modern browser, or use the [localhost instructions](../README.md). Choose **Sell my harvest** on your first visit. Use the FasalMitra logo to return to the market. Use one browser for the whole walkthrough. The top-right account menu switches roles. **Continue as…** switches to the other side of the current deal. These controls are for the local demo.
 
 | Demo account | What to show |
 |---|---|

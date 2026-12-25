@@ -385,3 +385,57 @@ footer.wrap p{margin-top:10px}
 
 .pair,.triplet{align-items:end}
 input:user-invalid,select:user-invalid,textarea:user-invalid{border-color:#dc2626}
+
+body.marketView{padding-bottom:34px;background:white}
+.marketView #main{max-width:none;width:100%;margin:0}
+.marketTop{min-height:78px;padding-block:12px}
+.marketLinks{display:flex;gap:32px;font-weight:600}
+.marketLinks button:hover{color:var(--green)}
+.farmHero{min-height:clamp(465px,60vh,600px);display:grid;place-items:center;text-align:center;color:white;padding:60px 18px;background:linear-gradient(#071d127d,#03180999),url('/hero.jpg') center 53%/cover}
+.farmHero h1{color:white;font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.05;letter-spacing:-.05em}
+.farmHero p{margin:22px auto 30px;max-width:530px;font-size:1.21rem;text-shadow:0 1px 5px #000}
+.farmHero .row,.centerRow{justify-content:center;gap:15px}
+.farmHero .btn{min-height:53px;padding-inline:25px;font-size:1.05rem}
+.farmHero .outline{border:1.5px solid white;background:#0a211966;color:white;backdrop-filter:blur(5px)}
+.farmHero .outline:hover{background:#0c3929}
+.marketBand{text-align:center;padding:64px 0;background:#f1faf3}
+.marketBand h2{font-size:clamp(1.85rem,3vw,2.55rem);margin-bottom:14px}
+.marketBand p,.centerRow{color:var(--muted)}
+.pickGrid,.roleGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:32px 0}
+.pickCrop,.roleCard{text-align:left;background:white;border:1px solid #dbe8df;border-radius:17px;padding:20px;position:relative}
+.pickCrop:hover,button.roleCard:hover{box-shadow:0 7px 20px #143e2214;border-color:#83b99c}
+.pickCrop .pic{margin:auto auto 14px;width:75%;max-width:176px}
+.pickCrop span,.roleCard strong{font-size:1.2rem;font-weight:720}
+.pickCrop small{font-size:.88rem;font-weight:460;margin:4px 0 12px}
+.pickCrop strong{color:var(--green);font-size:1.08rem}
+.pickCrop b{position:absolute;bottom:16px;right:15px;padding:7px;background:var(--soft);color:var(--green);border-radius:10px}
+.story{background:white;text-align:left}
+.story .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+.story p{margin:18px 0;line-height:1.75;font-size:1.1rem}
+.marketPhoto{height:355px;border-radius:20px;background:url('/about.jpg') center 53%/cover}
+.roleGrid{grid-template-columns:repeat(3,1fr)}
+.roleCard p{margin:8px 0}
+.locations{background:#fffaec}
+.marketHelp.btn{position:fixed;right:22px;bottom:20px;border-radius:40px;box-shadow:0 5px 18px #06291430;z-index:5}
+.marketView footer{margin-top:0}
+@media(max-width:970px){
+.marketTop{flex-wrap:wrap;gap:10px}.marketLinks{order:3;width:100%;justify-content:center}
+.pickGrid,.roleGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:660px){
+.marketTop .btn.plain{font-size:0;gap:0;padding:4px}
+.marketTop .btn.green{font-size:.82rem;min-height:38px;padding:6px 9px}
+.marketTop .row{gap:4px}.marketLinks{gap:0;justify-content:space-between;font-size:.85rem}
+.marketLinks button{min-height:32px}
+.farmHero{min-height:410px;padding:46px 10px}
+.farmHero p{font-size:1rem;max-width:325px}.farmHero .row{gap:9px}
+.farmHero .btn{font-size:.9rem;padding-inline:12px;gap:6px;min-height:46px}
+.marketBand{padding:38px 0}.centerRow{gap:6px;font-size:.84rem}
+.pickGrid,.roleGrid{gap:10px;margin:22px 0}.pickCrop,.roleCard{padding:12px}
+.roleGrid,.story .wrap,.locations .pickGrid{grid-template-columns:1fr;gap:14px}
+.marketPhoto{height:244px}.pickCrop span,.pickCrop strong{font-size:1rem}
+.pickCrop small{font-size:.78rem}.pickCrop b{right:9px;bottom:9px;padding:4px}
+.marketHelp.btn{bottom:12px;right:12px;font-size:.85rem;min-height:40px}
+}
+@media(max-width:365px){.farmHero .btn .i{display:none}.marketTop .brand{font-size:1rem}.marketLinks{font-size:.78rem}.farmHero h1{font-size:1.92rem}}
+

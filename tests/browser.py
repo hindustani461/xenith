@@ -26,6 +26,7 @@ def test(p,w=390):
 
  try:
   # All API and CDN requests are blocked during this test.
+  click('enter:farmer')
   assert 'Cached snapshot' in g.locator('#weather').inner_text()
   click('account');click('register')
   for k,v in {'name':'Anita Singh','phone':'0000000000','village':'Bihta','farm':'Two acres','email':'anita@example.test','password':'crops2026'}.items():fill(k,v)

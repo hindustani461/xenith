@@ -5,11 +5,11 @@ root=Path(__file__).parent
 read=lambda file:(root/file).read_text(encoding='utf8')
 html=read('src/template.html')
 style=read('src/style.css')
-for name,mime in [('dm.woff2','font/woff2'),('crops.webp','image/webp'),('field.webp','image/webp')]:
+for name,mime in [('hero.jpg','image/jpeg'),('about.jpg','image/jpeg'),('dm.woff2','font/woff2'),('crops.webp','image/webp'),('field.webp','image/webp')]:
     data=base64.b64encode((root/'assets'/name).read_bytes()).decode()
     style=style.replace('/'+name, f'data:{mime};base64,{data}')
 js=re.sub('^export ', '',read('supabase/functions/fasal/domain.js'),flags=re.MULTILINE)
-for module in ['art','common','auth','home','offers','shop','storage','admin','guide','actions']:
+for module in ['art','common','auth','home','offers','shop','storage','admin','guide','market','actions']:
     js+='\n// '+module.upper()+'\n'+read('src/'+module+'.js')+'\n'
 assert '</script' not in js.lower()
 (root/'index.html').write_text(html.replace('/*STYLES*/',style).replace('/*SCRIPTS*/',js),encoding='utf8')

@@ -15,6 +15,11 @@ async function click(action,id,arg,extra){
  const deal=view==='deal'?getOffer(detailId):null
  const term=deal?current(deal):null
  switch(action){
+ case 'market':go('market');break
+ case 'jump':document.getElementById(id)?.scrollIntoView({behavior:'smooth'});break
+ case 'enter':enterMarket(id,arg);break
+ case 'helpBot':helpBot();break
+ case 'assist':enterMarket(id);if(me&&arg){if(arg==='new')startOffer();else go(arg)}break
  case 'close':modal.close();break
  case 'home':case 'directory':case 'about':case 'guide':case 'orders':case 'admin':case 'offers':case 'storage':
   activeFilter='';offersFilter='All';storedOffer='';go(action);break
@@ -86,6 +91,7 @@ async function click(action,id,arg,extra){
 }
 async function submitForm(form,button){
  const kind=form.dataset.form, fd=new FormData(form), b=Object.fromEntries(fd)
+ if(kind==='ask'){helpBot(b.question);return}
  if(['login','register','recover','newPassword'].includes(kind)){await authenticate(kind,b);return}
  if(kind==='district'){changeCity(b.district);go(view,detailId);return}
  if(kind==='offer'){
@@ -179,7 +185,7 @@ async function start(){
   }
  }else{
   const id=read('tab',true)||read('last')||'farmer'
-  loadUser(id,'home','',true)
+  loadUser(id,read('last')?'home':'market','',true)
  }
 }
 start().catch(problem)

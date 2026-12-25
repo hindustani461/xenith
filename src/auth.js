@@ -38,7 +38,7 @@ function switchCard(p,redirect=''){
 function account(){
  const demo=!cloud
  const selectDemo=demo?localState.profiles.filter(p=>quick(p)).sort((a,b)=>Number(!a.sample)-Number(!b.sample)):[] 
- dialog(t('My account','मेरा खाता'),`<div class="summary"><h3>${esc(self().name)}</h3><p>${roleText(role())} · ${city(self().district)}</p></div>
+ dialog(t('My account','मेरा खाता'),`${demo?btn('market','Market home','soft','home'):''}<div class="summary"><h3>${esc(self().name)}</h3><p>${roleText(role())} · ${city(self().district)}</p></div>
  <div class="row flow">${btn('register',t('Register','पंजीकरण'),'green','plus')}${demo?btn('login',t('Sign in','साइन इन')):''}${btn('logout',t('Sign out','साइन आउट'))}</div>
  ${demo?`<div><h3>${t('Switch demo account','डेमो खाता बदलें')}</h3><p class="sub small">${t('Fictional data stays in this browser. Switch roles to continue a deal.','डेटा इसी ब्राउज़र में रहता है। आगे बढ़ने के लिए भूमिका बदलें।')}</p></div><div class="stack tight">${selectDemo.map(p=>switchCard(p)).join('')}</div>`:
  '<p>Supabase · Use your email and password on another device.</p>'}
