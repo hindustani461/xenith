@@ -1,0 +1,121 @@
+/* Farmer workspace */
+body[data-space=farmer]{background:#f5f8f2;--deep:#124c38;--green:#09634a;--primary:#09634a}
+[data-space=farmer] .farmScene{margin-top:24px;border-radius:24px 24px 0 0}
+.farmScene.hero:before{width:82%}
+.farmScene .heroCopy p{max-width:350px}
+.farmStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#123e31;color:#fff;border-radius:0 0 24px 24px;padding:14px 0}
+.farmShortcut{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:16px;padding:5px clamp(14px,2.2vw,36px);text-align:left;border-inline-end:1px solid #ffffff36}
+.farmShortcut:last-child{border:0}
+.farmShortcut span{font-size:.91rem;color:#cde9d9;font-weight:550}
+.farmShortcut strong{font-size:1.5rem;line-height:1.35;overflow-wrap:anywhere}
+.farmShortcut .i{grid-row:span 2;color:#ffda8a;height:25px;width:25px}
+.farmShortcut .i:last-child{grid-column:3;grid-row:1/3;width:17px;color:#cde9d9}
+.farmShortcut:hover span,.farmShortcut:hover .i{color:#ffe4a1}
+.farmRates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.rateLine,.cropDetail{display:flex;align-items:center;gap:12px;min-width:0}
+.rateLine{background:#fff;border:1px solid #dfe6db;border-radius:17px;padding:10px 16px 10px 12px}
+.rateLine:hover{border-color:#70a488}
+.cropDetail{flex:1;text-align:left;min-height:64px}
+.cropDetail .pic{width:58px}
+.cropDetail strong{flex:1;overflow-wrap:anywhere;font-size:1.07rem}
+.cropDetail span{font-size:1.13rem;font-weight:760;color:var(--deep);line-height:1.3;min-width:clamp(63px,5.4vw,80px)}
+.cropDetail small{display:block;font-size:.8rem;font-weight:500}
+.rateLine .btn{padding:7px 14px;gap:4px}
+/* Household market */
+body[data-space=consumer]{background:#fffcf6;--ink:#332b23;--green:#b33d1c;--primary:#bf421d;--muted:#736356;--deep:#903718;--line:#e9dfd3;--light:#fff7ee}
+[data-space=consumer] .brand span span{color:#047c53}
+[data-space=consumer] .btn.green:hover{background:#862908}
+[data-space=consumer] .nav{margin-right:auto;margin-left:6%}
+[data-space=consumer] .avatar{background:#ffebde;color:#953614}
+[data-space=consumer] .btn.soft{background:#fff0e3;border-color:#f4d0ba}
+[data-space=consumer] .btn.soft:hover{background:#ffdfc2}
+.produceBanner{margin:25px auto 0;border-radius:24px;background:linear-gradient(90deg,#311b0fe8 0%,#271305b5 43%,#32160415 88%),var(--market-image) center 54%/cover;color:white;padding:30px 4% 36px}
+.produceBanner h1{font:700 clamp(2.2rem,3.9vw,3.6rem)/1.12 Georgia,serif;color:white;letter-spacing:-.045em;margin:8px 0 11px}
+.produceBanner p{max-width:530px;font-size:1.05rem}
+.produceBanner .location,.produceBanner .location .i{color:#ffebb0}
+.produceBanner .search{width:min(100%,465px);margin-top:23px;border:0;box-shadow:0 5px 20px #20170e28;color:#503c30}
+.produceBanner .search input{padding:14px 0}
+.nextOrder{padding:14px 20px;text-align:left;width:100%;background:#fff0de;color:#6a3615;font-weight:620;margin-top:16px;border-radius:14px}
+[data-space=consumer] .section{margin-top:26px;margin-bottom:15px}
+[data-space=consumer] .section h2{color:#352613}
+[data-space=consumer] .controls .btn{min-height:42px;border-radius:40px;font-size:.95rem;padding:9px 16px}
+[data-space=consumer] .controls .filter .active{background:#342820;border-color:#342820}
+[data-space=consumer] .controls .filter .btn:not(.active):hover{background:#ffefdc}
+.saveToggle[aria-pressed=true],.saveCrop[aria-pressed=true]{color:#b03919}
+.saveToggle[aria-pressed=true] .i,.saveCrop[aria-pressed=true] .i{fill:currentColor}
+.groceryCard.product{border-radius:22px;background:white;padding:12px 14px 15px;box-shadow:0 4px 13px #4e301305}
+.groceryCard.product:hover{border-color:#e7c3a9;box-shadow:0 6px 20px #4e30130c}
+.groceryCard.product .saveCrop.icon{position:absolute;z-index:1;top:10px;right:10px;min-height:36px;width:36px;height:36px;pointer-events:auto;background:white;border:1px solid var(--line);border-radius:50%;color:#7e6652}
+.groceryCard .saveCrop:hover,.groceryCard .saveCrop[aria-pressed=true]{color:#c3411a!important}
+.groceryDetails{text-align:left;display:flex;flex-direction:column}
+.groceryDetails .pic{margin:5px auto 12px;width:80%;max-width:153px}
+.groceryDetails strong{font-size:1.2rem;letter-spacing:-.025em;color:#322317}
+.groceryDetails span{margin:2px 0 14px;color:var(--muted);font-size:.89rem}
+.groceryCard .buyLine{align-items:center;flex-wrap:wrap}
+.groceryCard .price{color:#30241b}
+.groceryCard .price small{font-size:.82rem}
+.groceryCard .btn{padding-inline:12px;gap:3px}
+.groceryCard .btn .i,.kgControl .i{width:16px;height:16px}
+.kgControl{display:flex;border-radius:12px;background:var(--green);color:white;align-items:center;max-width:100%}
+.kgControl button{padding:7px;min-height:39px;font-size:.86rem;overflow-wrap:anywhere;font-weight:650}
+.kgControl button:nth-child(2){padding-inline:1px}
+.kgControl button:disabled{opacity:.55}
+[data-space=consumer] .bag{max-width:fit-content}
+[data-space=consumer] .bag .btn{background:#342820;border-color:#342820;box-shadow:0 6px 24px #572c1133;border-radius:28px}
+@media(max-width:1090px){
+ .farmRates{grid-template-columns:1fr}
+ .rateLine .cropDetail span{width:20%}
+ [data-space=consumer] .nav{margin:auto}
+}
+@media(max-width:700px){
+ .farmScene.hero:before{width:100%}
+ .farmScene.hero .heroCopy h1{font-size:clamp(2rem,7.6vw,2.5rem)}
+ .farmScene.hero .heroCopy p{max-width:56%}
+ [data-space=farmer] .farmScene,.produceBanner{margin-top:13px;border-radius:18px 18px 0 0}
+ .farmStats{padding:11px 0;border-radius:0 0 18px 18px}
+ .farmShortcut{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:3px 4px;gap:3px;text-align:center}
+ .farmShortcut span{font-size:.76rem;line-height:1.3}
+ .farmShortcut strong{font-size:1.08rem;max-width:100%}
+ .farmShortcut .i{width:19px;height:19px}
+ .farmShortcut .i:last-child{display:none}
+ .rateLine,.cropDetail{gap:8px}
+ .cropDetail{min-height:48px}
+ .cropDetail strong{font-size:.98rem}
+ .cropDetail .pic{width:44px}
+ .rateLine{padding:8px;border-radius:14px}
+ .rateLine .cropDetail span{width:16%;min-width:45px;font-size:1rem}
+ .cropDetail small{font-size:.69rem}
+ .rateLine .btn{padding:7px 10px;min-height:41px;font-size:.87rem}
+ .rateLine .btn .i{display:none}
+ .produceBanner{padding:18px;border-radius:18px;background-image:linear-gradient(90deg,#251306de,#36160975),var(--market-image)}
+ .produceBanner p{font-size:.93rem;max-width:290px}
+ .produceBanner h1{font-size:clamp(2rem,8vw,2.6rem);max-width:340px}
+ .produceBanner .search{margin-top:16px}
+ .produceBanner .search input{padding:11px 0}
+ [data-space=consumer] .section{gap:2px;align-items:start}
+ [data-space=consumer] .section h2{font-size:1.45rem}
+ [data-space=consumer] .section .plain{padding:3px 0;min-height:36px;font-size:.87rem}
+ [data-space=consumer] .controls .btn{font-size:.84rem;padding:8px 11px}
+ [data-space=consumer] .controls .filter{flex-wrap:nowrap;max-width:100%;overflow:auto}
+ [data-space=consumer] .controls{gap:9px;margin-bottom:13px}
+ .groceryCard.product{padding:10px;border-radius:17px}
+ .groceryDetails strong{font-size:1.02rem}
+ .groceryDetails span{font-size:.78rem;margin:3px 0 10px}
+ .groceryCard.product .saveCrop.icon{width:32px;height:32px;min-height:32px;top:6px;right:6px}
+ .groceryCard.product .saveCrop .i{width:17px}
+ .groceryCard .buyLine .btn{padding:6px 9px}
+ .groceryCard .price{font-size:1.16rem}
+ .groceryCard .btn .i{display:none}
+ .kgControl{justify-content:space-between;width:100%}
+ .kgControl button{padding:9px}
+ [data-space=consumer] .bag .btn{white-space:normal;font-size:.9rem;padding:12px 15px}
+ [data-space=consumer] .bag{max-width:100%;margin-inline:auto}
+}
+@media(max-width:380px){
+ .cropDetail .pic{width:33px}
+ .cropDetail strong{font-size:.84rem}
+ .rateLine,.cropDetail{gap:5px}
+ .rateLine .btn{padding-inline:7px}
+ .farmScene .heroCopy .btn{padding-inline:9px}
+ .groceryCard .buyLine .btn{width:100%}
+}

@@ -2,6 +2,8 @@
 
 Allow about five minutes. Open **index.html** in a modern browser, or use the [localhost instructions](../README.md). Choose **Sell my harvest** on your first visit. Use the FasalMitra logo to return to the market. Use one browser for the whole walkthrough. The top-right account menu switches roles. **Continue as…** switches to the other side of the current deal. These controls are for the local demo.
 
+For a short [Mitra demonstration](Mitra.md), ask “टमाटर का भाव कितना है?” in the farmer account. Then open **Shop produce** via the logo and ask “What is the tomato price?” Explain why buyer and seller see different sample rates. Switch back to **Sell my harvest** for the next steps.
+
 | Demo account | What to show |
 |---|---|
 | Asha Devi | Farmer home, district rates, weather, network and offers |

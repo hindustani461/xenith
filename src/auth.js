@@ -26,7 +26,7 @@ function loadUser(id,page='home',detail='',init=false){
  session(id)
  db=visible(localState,me)
  changeCity(init&&regions.includes(read('district'))?read('district'):p.district)
- activeFilter='';offersFilter='All';shopSearch='';shopOrigin='';shopGrade='A';storedOffer='';shopCategory='All';shopMin='';shopSort='default';shopStock=false
+ activeFilter='';offersFilter='All';shopSearch='';shopOrigin='';shopGrade='A';storedOffer='';savedOnly=false;shopCategory='All';shopMin='';shopSort='default';shopStock=false
  if(!p.sample)save('known.'+id,'true',true)
  go(page,detail)
 }
@@ -120,6 +120,7 @@ function resetDialog(){
  dialog('Reset Demo Data',`<p>Restore the fictional profiles and sample stock? This removes local FasalMitra registrations, baskets, messages and transactions in this browser. Connected data is unaffected.</p>${btn('resetNow','Reset Demo Data','warn')}${btn('close','Cancel')}`)
 }
 function resetDemo(){
+ resetMitra()
  ensure(!cloud)
  for(const store of [localStorage,sessionStorage]){
   for(const key of Object.keys(store))if(key.startsWith('fm3.'))store.removeItem(key)

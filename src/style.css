@@ -1,3 +1,4 @@
+:root{--market-image:url('/hero.jpg')}
 @font-face{font-family:DM;src:url('/dm.woff2') format('woff2');font-weight:100 1000;font-display:swap}
 :root{--green:#007d51;--deep:#064f36;--ink:#142e23;--soft:#e8f6ed;--muted:#56695f;--line:#dde7e0;--light:#f7faf7;--red:#a52f20}
 *{box-sizing:border-box}
@@ -391,7 +392,7 @@ body.marketView{padding-bottom:34px;background:white}
 .marketTop{min-height:78px;padding-block:12px}
 .marketLinks{display:flex;gap:32px;font-weight:600}
 .marketLinks button:hover{color:var(--green)}
-.farmHero{min-height:clamp(465px,60vh,600px);display:grid;place-items:center;text-align:center;color:white;padding:60px 18px;background:linear-gradient(#071d127d,#03180999),url('/hero.jpg') center 53%/cover}
+.farmHero{min-height:clamp(465px,60vh,600px);display:grid;place-items:center;text-align:center;color:white;padding:60px 18px;background:linear-gradient(#071d127d,#03180999),var(--market-image) center 53%/cover}
 .farmHero h1{color:white;font-size:clamp(2.2rem,5vw,4.6rem);line-height:1.05;letter-spacing:-.05em}
 .farmHero p{margin:22px auto 30px;max-width:530px;font-size:1.21rem;text-shadow:0 1px 5px #000}
 .farmHero .row,.centerRow{justify-content:center;gap:15px}

@@ -4,7 +4,7 @@ A mobile-first produce cooperative prototype for growers, collection centres, ho
 ## Run the panel demo
 
 1. Open **index.html** in a recent browser with JavaScript and site storage enabled. The downloaded file contains the whole demo. If a phone's file viewer shows a preview, use a browser or serve the file as described below.
-2. On the market home page, choose Sell my harvest to open Asha Devi's farmer dashboard. Select the FasalMitra logo to return to the market. Ask Mitra provides rule-based dashboard shortcuts. Use the **account menu at the top right** to register with fictional details or switch roles. Inside a deal, **Continue as…** opens the same record for the other participant.
+2. On the market home page, choose Sell my harvest to open Asha Devi's farmer dashboard. Select the FasalMitra logo to return to the market. Choose **Shop produce** to open the consumer market. [Ask Mitra](docs/Mitra.md) gives different guidance to farmers and shoppers. Use the button with the sparkle in the header. Use the **account menu at the top right** to register with fictional details or switch roles. Inside a deal, **Continue as…** opens the same record for the other participant.
 3. Follow [the panel walkthrough](docs/Panel-guide.md). Use **Reset Demo Data** in the footer to clear this browser's local FasalMitra demo and restore initial stock. Close other demo tabs before a reset.
 
 For predictable browser storage, use a stable localhost address. In the extracted FasalMitra directory run the following with Python 3.
@@ -18,6 +18,12 @@ Open [localhost port 8000](http://127.0.0.1:8000/) on the same machine. Stop wit
 
 Demo records live in this browser profile, under this address. A different browser, port, file path or device can have a separate store. Private browsing, clearing storage and some file viewers can remove or prevent persistence. Use fictional details and a disposable password. A local verifier and profile switcher demonstrate the workflow. Anyone controlling this browser can read or alter its data. Sign out from the account menu. The local reset-password form checks only the sample email and phone. The sample identities use the account picker without passwords.
 
+## Farmer and consumer dashboards
+
+- Farmers can check grade A and B buying rates, start an offer for a crop, find buyers and see active offers, drafts and payment due.
+- Households can search the market, save favourites, adjust basket quantities and find the next pickup.
+- **Ask Mitra** includes immediate help in 13 languages plus Hinglish. Select **Device AI** for optional multilingual generation on a compatible device. First download is roughly 0.6–1 GB. An optional Vercel endpoint supports hosted replies. See [languages, privacy and setup](docs/Mitra.md).
+
 ## What is real vs demo
 
 | Service | Delivered behaviour | Needed for operational use |
@@ -28,6 +34,7 @@ Demo records live in this browser profile, under this address. A different brows
 | Weather | Open-Meteo forecast requests use the selected district coordinates. A failed request shows Cached snapshot. Offline displays Offline. The latest saved forecast within 24 hours or an explicit built-in sample remains visible. | Check source, timestamp, licensing and availability for the intended usage. No quality or payout depends on weather. |
 | Centres, maps and buyers | Fictional centre locations, contact cards, distances, hours and availability in demo mode. The shared directory depends on registered users. Distances remain samples. | Verify partners and use consent-based location and routing data. |
 | Rates and orders | District and grade prices, stock deductions, estimates, receipts and order states work. Prices, discounts and fees are illustrative. | Approved market feeds or staff rates, actual inventory, tax, fulfilment and reconciliation rules. |
+| Ask Mitra | Local topic matching and sample rates. Optional on-device Qwen and an opt-in server route for OpenAI. | Validate answers in target languages. Hosted AI requires secure server settings and usage controls. |
 | Messaging | Timestamped per-deal messages between accounts on this browser. Shared mode reads permitted records periodically while idle. | Configure shared accounts and backend, privacy controls, moderation and delivery guarantees. |
 | Transport and inspection | The responsible party confirms the plan and records movement. Receiver records weight, grade, reasons and handling manually. | Dispatch integration, trained staff, calibrated scales and agreed grading procedures. |
 | Storage | Listings, review, overlapping capacity checks and requests work. All bookings and estimates are for demonstration. | Verify facilities, dates, custody, temperature controls and pricing. |
@@ -41,6 +48,7 @@ Browser
   index.html   HTML + embedded CSS, JavaScript, font and images
      ├── local demo   shared rules → browser localStorage
      ├── shared mode  Supabase Auth → Edge Function → PostgreSQL with RLS
+     ├── Mitra → quick answers, optional Qwen in browser or optional Node endpoint → OpenAI
      ├── district weather → Open-Meteo → cached forecast or sample
      └── optional Tailwind and Chart.js CDNs → built-in CSS and numeric table fallback
 ```
@@ -66,6 +74,7 @@ Browser
 |---|---|
 | `src/template.html`, `src/style.css`, `src/art.js` | Shell, mobile layout and inline icons |
 | `src/common.js`, `auth.js`, `actions.js` | Navigation, account switching, sessions and event routing |
+| `src/dashboards.css`, `src/mitra*`, `api/mitra.mjs` | Role-specific styling, multilingual assistant and optional hosted replies |
 | `src/home.js`, `guide.js` | Farmer home, district weather, directory and cultivation guidance |
 | `src/offers.js`, `shop.js`, `storage.js`, `admin.js` | Transactions and operational views |
 | `supabase/functions/fasal/` | Shared domain rules and optional server endpoint |
@@ -80,7 +89,10 @@ After editing `src/`, artwork or domain rules, run `python3 assemble.py`. Restar
 python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/browser.py
+python3 tests/mitra.py
 ```
+
+The optional hosted endpoint has a separate test. Run `node --test tests/mitra-api.mjs` with a recent Node.js release. It replaces the provider with a test response.
 
 The migration was exercised against a local PostgreSQL-compatible PGlite instance with mock Auth identities. Live Supabase email, redirects, database policies in the selected project and cross-device sync still require the integration checks in the setup guide.
 

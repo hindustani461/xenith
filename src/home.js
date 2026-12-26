@@ -6,29 +6,44 @@ function home(){
  if(is('storage'))return storagePage()
  if(is('centre'))return offers()
  if(is('consumer','business'))return shop()
- const active=db.offers.filter(o=>!['Cancelled','Rejected','Paid'].includes(o.status))
- return `<section class="hero"><div class="heroCopy">
-   <div class="row weatherRow">${placeButton()}<button id="weather" data-go="weather">${sun}${t('Local weather','मौसम')}</button></div>
-   <h1>${t('Sell your harvest','अपनी फ़सल बेचें')}</h1>
-   <p>${t('Choose a collection centre or a direct buyer. Agree on a price and plan pickup or delivery.','केंद्र या खरीदार चुनें। भाव तय करें और पिकअप या डिलीवरी की योजना बनाएँ।')}</p>
-   <div class="row">${btn('new',newOffer(),'green','plus')}${btn('directory',t('Find buyers','खरीदार खोजें'),'secondary','users')}</div>
-   </div></section>
-   ${active.length?`<div class="activity">${offerRow(active.sort(recent)[0])}</div>`:''}
-   <div class="line section"><div><h2>${t('Today’s crop rates','आज के फ़सल भाव')}</h2>
-    <p class="sub">${city()} · ${t('Sample buying rates','उदाहरण भाव')} · ${t('Grade A','ग्रेड A')} · ${dateTime(Math.max(...db.rates.filter(r=>r.district===district).map(r=>r.updated)))}&nbsp;IST</p></div>
-    ${searchBox()}</div>
-   <div id="catalogue" class="grid">${rateCards('')}</div>
-   <div class="notice">${icon('info')}${t('Select a crop to see both sample rates. Your buyer checks quality after delivery. No farmer platform fee.','दोनों भाव देखने के लिए फ़सल चुनें। खरीदार डिलीवरी के बाद जाँच करेगा। किसान से कोई शुल्क नहीं।')}</div>`
+ const active=db.offers.filter(o=>!['Cancelled','Rejected','Paid','Draft'].includes(o.status)).sort(recent)
+ const due=active.filter(o=>o.status==='Payment pending')
+ const draftCount=db.offers.filter(o=>o.status==='Draft'&&o.owner===me).length
+ const tile=(filter,symbol,label,value)=>`<button class="farmShortcut" data-go="farmList:${filter}">
+  ${icon(symbol)}<span>${label}</span><strong>${value}</strong>${icon('chevron')}</button>`
+ return `<section class="hero farmScene"><div class="heroCopy">
+  <div class="row weatherRow">${placeButton()}<button id="weather" data-go="weather">${sun}${t('Local weather','मौसम')}</button></div>
+  <h1>${t('Sell your harvest','अपनी फ़सल बेचें')}</h1>
+  <p>${t('Check local rates, choose a buyer and agree on pickup.','स्थानीय भाव देखें, खरीदार चुनें और पिकअप तय करें।')}</p>
+  <div class="row">${btn('new',newOffer(),'green','plus')}${btn('directory',t('Find buyers','खरीदार खोजें'),'secondary','users')}</div>
+ </div></section>
+ <section class="farmStats" aria-label="${t('My farm','मेरा खेत')}">
+  ${tile('Active','box',t('Active offers','सक्रिय प्रस्ताव'),active.length)}
+  ${tile('Draft','edit',t('Drafts','ड्राफ़्ट'),draftCount)}
+  ${tile('Payments','receipt',t('Payment due','बकाया'),rupees(due.reduce((sum,o)=>sum+o.amount,0)))}
+ </section>
+ ${active.length?`<div class="activity">${offerRow(active[0])}</div>`:''}
+ <div class="line section"><div><h2>${t('Today’s crop rates','आज के फ़सल भाव')}</h2>
+  <p class="sub">${city()} · ${t('Sample buying rates','उदाहरण भाव')} · ${dateTime(Math.max(...db.rates.filter(r=>r.district===district).map(r=>r.updated)))} IST</p></div>
+  ${searchBox()}</div>
+ <div id="catalogue" class="farmRates">${rateCards('')}</div>
+ <div class="notice">${icon('info')}${t('The buyer checks quality after delivery. Your agreed rate applies to the accepted weight.','खरीदार डिलीवरी के बाद जाँच करेगा। सहमत भाव स्वीकृत वजन पर लगेगा।')}</div>`
 }
 function searchBox(value=''){
  return `<label class="search">${icon('search')}<input id="query" aria-label="${t('Search crops','फ़सल खोजें')}" type="search" value="${esc(value)}" placeholder="${t('Search crops','फ़सल खोजें')}"></label>`
 }
 function noMatches(){return empty(t('No matching produce','फ़सल नहीं मिली'),t('Try a different name or filter.','दूसरा नाम या फ़िल्टर चुनें।'))}
 function rateCards(q){
- return cropOptions().filter(([id])=>products[id].slice(0,2).join(' ').toLowerCase().includes(q.toLowerCase().trim())).map(([id,name])=>`<article class="product">
- ${pic(id)}<div class="line"><div><h3>${name}</h3><span class="price">${rupees(price(db,id,district))}<small> / ${t('kg','किलो')}</small></span></div>
- <button class="hit" data-go="rate:${id}" aria-label="${t('View rates for ','भाव ')+name}"></button>
- <span aria-hidden="true" class="icon">${icon('plus')}</span></div></article>`).join('')||noMatches()
+ const matches=cropOptions().filter(([id])=>products[id].slice(0,2).join(' ').toLowerCase().includes(q.toLowerCase().trim()))
+ const perKg=t('/kg','/किलो')
+ return matches.map(([id,name])=>`<article class="rateLine">
+  <button class="cropDetail" data-go="rate:${id}" aria-label="${t('View rates for ','भाव ')+name}">
+   ${pic(id)}<strong>${esc(name)}</strong>
+   <span>${rupees(price(db,id,district))}<small>${perKg} · A</small></span>
+   <span>${rupees(price(db,id,district,'buy','B'))}<small>${perKg} · B</small></span>
+  </button>
+  ${btn('new:'+id,t('Offer','प्रस्ताव'),'soft','plus')}
+ </article>`).join('')||noMatches()
 }
 function rateDetails(id){
  const r=db.rates.find(r=>r.district===district&&r.crop===id)

@@ -19,7 +19,10 @@ async function click(action,id,arg,extra){
  case 'jump':document.getElementById(id)?.scrollIntoView({behavior:'smooth'});break
  case 'enter':enterMarket(id,arg);break
  case 'helpBot':helpBot();break
- case 'assist':enterMarket(id);if(me&&arg){if(arg==='new')startOffer();else go(arg)}break
+ case 'farmList':offersFilter=id;go('offers');break
+ case 'saveCrop':toggleSaved(id);break
+ case 'freshStep':changeBasket(id,Number(arg));break
+ case 'savedOnly':savedOnly=!savedOnly;go('home','',true);break
  case 'close':modal.close();break
  case 'home':case 'directory':case 'about':case 'guide':case 'orders':case 'admin':case 'offers':case 'storage':
   activeFilter='';offersFilter='All';storedOffer='';go(action);break
@@ -59,7 +62,7 @@ async function click(action,id,arg,extra){
  case 'confirmed':await commitStep(id,arg,extra);break
  case 'category':shopCategory=id;go(view,'',true);break
  case 'filters':filterDialog();break
- case 'clearFilters':shopGrade='A';shopMin='';shopSort='default';shopStock=false;shopOrigin='';shopCategory='All';shopSearch='';go(view,'',true);break
+ case 'clearFilters':savedOnly=false;shopGrade='A';shopMin='';shopSort='default';shopStock=false;shopOrigin='';shopCategory='All';shopSearch='';go(view,'',true);break
  case 'add':case 'lot':lotDialog(id,action==='add');break
  case 'remove':delete cart[id];saveCart();go(view,'',true);showCart();break
  case 'emptyCart':cart={};saveCart();go(view,'',true);break
@@ -91,7 +94,6 @@ async function click(action,id,arg,extra){
 }
 async function submitForm(form,button){
  const kind=form.dataset.form, fd=new FormData(form), b=Object.fromEntries(fd)
- if(kind==='ask'){helpBot(b.question);return}
  if(['login','register','recover','newPassword'].includes(kind)){await authenticate(kind,b);return}
  if(kind==='district'){changeCity(b.district);go(view,detailId);return}
  if(kind==='offer'){

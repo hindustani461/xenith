@@ -24,7 +24,8 @@ function offers(){
  const c=db.centres.find(c=>c.id===me)
  const filter=['All','Negotiating','In transit','Inspection','Payments','Closed',...(farmer||is('business')?['Draft']:[])]
  const groups={Negotiating:['Offer sent','Negotiating'],'In transit':['Terms agreed','Pickup confirmed','Delivery planned','Dispatched','Picked up'],Inspection:['Awaiting inspection'],Payments:['Payment pending'],Closed:['Paid','Cancelled','Rejected'],Draft:['Draft']}
- const showing=list.filter(o=>offersFilter==='All'||groups[offersFilter]?.includes(o.status))
+ const showing=list.filter(o=>offersFilter==='Active'?!['Cancelled','Rejected','Paid','Draft'].includes(o.status):offersFilter==='All'||groups[offersFilter]?.includes(o.status))
+ if(farmer)filter.splice(1,0,'Active')
  return heading(centre?t('Centre deliveries','केंद्र पर आवक'):farmer?t('My offers','मेरे प्रस्ताव'):t('Bulk deals','थोक सौदे'),centre?centreName(me):t('Follow each lot from discussion to payment.','हर सौदे का प्रस्ताव से भुगतान तक विवरण।'),
  farmer||is('business')?btn('new',farmer?newOffer():bulkLabel(),'green','plus'):c?btn('availability:centres:'+c.id,c.available?'Pause requests':'Resume requests'):'')+
  `<div class="filter">${filter.map(f=>btn('offerFilter:'+f,f,offersFilter===f?'active':'')).join('')}</div>

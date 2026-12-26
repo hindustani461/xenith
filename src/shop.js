@@ -9,8 +9,47 @@ function basketSummary(q){
 function marketCentre(){
  return db.centres.find(c=>c.district===district&&c.active&&c.available&&profile(c.owner).active)
 }
+let savedOnly=false
+function savedCrops(){
+ return new Set(JSON.parse(read('saved.'+me)||'[]'))
+}
+function toggleSaved(id){
+ ensure(is('consumer'))
+ const ids=savedCrops()
+ if(ids.has(id))ids.delete(id);else ids.add(id)
+ save('saved.'+me,JSON.stringify([...ids]))
+ go('home','',true)
+}
+function changeBasket(id,delta){
+ ensure(is('consumer'))
+ const lot=find(db,'lots',id)
+ const next=round(Math.max(0,(cart[id]||0)+delta))
+ ensure(lot.owner===marketCentre()?.id&&find(db,'crops',lot.crop).active&&
+   (delta<0||next<=lot.qty),t('Check available weight.','उपलब्ध वजन देखें।'))
+ if(next<.1)delete cart[id];else cart[id]=next
+ saveCart()
+ go('home','',true)
+}
+function grocery(c){
+ const open=db.orders.filter(o=>o.owner===me&&['Ordered','Ready for pickup'].includes(o.status)).sort(recent)[0]
+ return `<section class="produceBanner">
+  <div class="produceIntro">${placeButton()}
+  <h1>${t('Fresh from local farms','खेतों से ताज़ी फ़सल')}</h1>
+  <p>${t('Choose a pickup time at checkout. Get 5% off baskets of 25 kg or more.','ऑर्डर करते समय पिकअप चुनें। 25 किलो या अधिक पर 5% की छूट पाएँ।')}</p>
+  ${searchBox(shopSearch)}</div>
+ </section>
+ ${open?`<button class="nextOrder line" data-go="order:${open.id}">${icon('bag')}<span class="grow">${open.status==='Ordered'?t('Order placed','ऑर्डर हुआ'):t('Ready for pickup','पिकअप के लिए तैयार')} · ${esc(centreName(open.other))} · ${dateTime(open.slot)} IST</span>${icon('chevron')}</button>`:''}
+ <div class="line section"><div><h2>${t('Shop vegetables','सब्ज़ियाँ खरीदें')}</h2>
+ <p class="sub">${esc(c?.name||t('No active centre','कोई सक्रिय केंद्र नहीं'))} · ${t('Sample prices','उदाहरण भाव')}</p></div>
+ ${btn(cloud?'register':'business',t('Buying in bulk?','थोक में चाहिए?'),'plain','shop')}</div>
+ <div class="line controls flow">
+ <div class="filter">${['All','Fruiting','Roots','Greens'].map((cat,i)=>btn('category:'+cat,t(cat,['सभी','फल वाली','जड़ वाली','हरी सब्ज़ियाँ'][i]),shopCategory===cat?'active':'')).join('')}</div>
+ <div class="row"><button type="button" class="btn saveToggle" aria-pressed="${savedOnly}" data-go="savedOnly">${icon('heart')}${t('Saved','पसंद')}</button>
+ ${btn('filters',t('Filters','फ़िल्टर')+' · '+shopGrade,'','list')}</div></div>`
+}
 function shop(){
  const bulk=is('business'), c=marketCentre()
+ if(!bulk)return grocery(c)+`<div class="grid" id="catalogue">${shopCards()}</div><div id="bagBar" class="bag">${bagBar()}</div>`
  return `<div class="shopBanner line"><div><h1>${t('Fresh from local farms','खेतों से ताज़ी फ़सल')}</h1><p>${t('Centre pickup · No fees · 5% off from 25 kg','पिकअप पर शुल्क नहीं · 25 किलो से 5% छूट')}</p></div>
  <div class="row flow">${placeButton()}${bulk?btn('new',bulkLabel(),'green','chat'):btn(cloud?'register':'business',t('Buying in bulk?','थोक में चाहिए?'),'soft','shop')}</div></div>
  <div class="line section"><div><h2>${t('Shop vegetables','सब्ज़ियाँ खरीदें')}</h2>
@@ -27,8 +66,31 @@ function shopCards(){
  list=list.filter(l=>(!shopOrigin||l.origin===shopOrigin)&&(!shopStock||l.qty>0)&&l.qty>=Number(shopMin||0)&&
    products[l.crop].slice(0,2).join(' ').toLowerCase().includes(shopSearch.toLowerCase().trim())&&
    (shopCategory==='All'||products[l.crop][5]===shopCategory))
+ const saved=savedCrops()
+ if(is('consumer')&&savedOnly){
+  list=list.filter(l=>saved.has(l.crop))
+  if(!list.length)return empty(t('No saved produce here','यहाँ कोई पसंदीदा फ़सल नहीं'),t('Tap the heart on a vegetable to save it.','पसंद की सब्ज़ी पर दिल दबाएँ।'),btn('savedOnly',t('Show all','सभी देखें'),'soft'))
+ }
  const rate=l=>price(db,l.crop,l.district,'sell',l.grade)
  list.sort((a,b)=>shopSort==='price'?rate(a)-rate(b):shopSort==='stock'?b.qty-a.qty:b.created-a.created)
+ if(is('consumer'))return list.map(l=>{
+  const qty=cart[l.id]||0,canAdd=round(qty+1)<=l.qty
+  const grade=t('Grade','ग्रेड')+' '+l.grade
+  return `<article class="product groceryCard">
+  <button class="saveCrop icon" aria-pressed="${saved.has(l.crop)}" data-go="saveCrop:${l.crop}" aria-label="${t('Save ','पसंद ')+crop(l.crop)}">${icon('heart')}</button>
+  <button class="groceryDetails" data-go="lot:${l.id}">${pic(l.crop)}
+    <strong>${crop(l.crop)}</strong>
+    <span>${city(l.origin)} · ${grade}</span>
+  </button>
+  <div class="line buyLine"><div class="price">${rupees(rate(l))}<small>/kg</small></div>
+    ${!qty?(l.qty>=.1?btn('add:'+l.id,t('Add','जोड़ें'),'soft','plus'):tag(t('Sold out','स्टॉक खत्म'),'gray')):
+      `<div class="kgControl">
+      <button data-go="freshStep:${l.id}:-1" aria-label="${t('Remove 1 kg','1 किलो घटाएँ')}">${icon('minus')}</button>
+      <button data-go="add:${l.id}" aria-label="${t('Edit quantity','मात्रा बदलें')}">${quantity(qty)}</button>
+      <button data-go="freshStep:${l.id}:1" aria-label="${t('Add 1 kg','1 किलो जोड़ें')}" ${canAdd?'':'disabled'}>${icon('plus')}</button>
+      </div>`}
+  </div></article>`
+ }).join('')||noMatches()
  return list.map(l=>`<article class="product shop">
  ${pic(l.crop)}
  <button class="productInfo" data-go="lot:${l.id}"><h3>${crop(l.crop)} ${icon('info')}</h3></button>

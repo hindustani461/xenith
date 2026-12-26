@@ -82,19 +82,22 @@ function go(page='home',id='',keep=false){
  $('#alerts').classList.remove('error')
  document.documentElement.lang=t('en-IN','hi-IN')
  document.body.classList.toggle("marketView",page==="market"&&!!me)
+ document.body.dataset.space=me&&view!=='market'?role():'market'
  header()
+ updateMitraDock()
  if(page==="market"&&me)marketHeader()
  const pages={market,home,shop,orders,offers,offer:offerPage,deal:dealPage,directory,storage:storagePage,guide:guidePage,admin:adminPage,about,signin:signInPage}
  $('#main').innerHTML=me?(pages[page]||home)():signInPage()
  if(me&&page==='about')chart()
- if(me&&['home','guide'].includes(page))showWeather()
+ if(me&&is('farmer')&&['home','guide'].includes(page))showWeather()
  if(me&&page==='offer')estimate()
  if(!keep)$('#main').focus({preventScroll:true})
  scrollTo(0,keep?y:0)
 }
-const farmerLinks=[['home','Home','होम','home'],['offers','My offers','मेरे प्रस्ताव','box'],['directory','Network','संपर्क','users'],['storage','Storage','भंडारण','centre'],['guide','Grow guide','खेती','leaf']]
+const farmerLinks=[['home','My farm','मेरा खेत','sprout'],['offers','My offers','मेरे प्रस्ताव','box'],['directory','Network','संपर्क','users'],['storage','Storage','भंडारण','centre'],['guide','Grow guide','खेती','leaf']]
 function navigation(){
  if(is('farmer'))return farmerLinks
+ if(is('consumer'))return [['home','Market','बाज़ार','shop'],['bag','Basket ('+Object.keys(cart).length+')','टोकरी ('+Object.keys(cart).length+')','basket'],['orders','My orders','मेरे ऑर्डर','receipt']]
  if(is('storage'))return [['home','My facilities','मेरे गोदाम','centre'],['storage','Bookings','बुकिंग','calendar']]
  if(admin())return [['home','Manage','प्रबंधन','list'],['offers','Deals','सौदे','box'],['orders','Orders','ऑर्डर','receipt'],['storage','Storage','भंडारण','centre']]
  if(is('centre'))return [['home','Incoming','आवक','box'],['orders','Orders','ऑर्डर','receipt'],['storage','Storage','भंडारण','centre']]
@@ -108,7 +111,7 @@ function header(){
  $('#top').innerHTML=`<div class="wrap line topbar">${top}
  ${tabs.length?`<nav class="nav" aria-label="Menu">${tabs.map(([id,en,hi,i])=>`<button class="${tab===id?'active':''}" data-go="${id}">${icon(i)}${t(en,hi)}</button>`).join('')}</nav>`:''}
  <div class="row tools">${language}
- ${me?`<button class="profile" data-go="account" aria-label="${cloud?'Account':'Switch demo account'}"><b class="avatar">${esc(initials(self().name))}</b><span><b>${esc(self().name)}</b><small>${roleText(role())}${cloud?'':' · '+t('Demo','डेमो')}</small></span>${icon('down')}</button>`:btn('register',t('Register','पंजीकरण'),'green')}
+ ${me?`<button class="profile" data-go="account" aria-label="${cloud?'Account':'Switch demo account'}"><b class="avatar">${esc(initials(self().name))}</b><span><b>${esc(self().name)}</b><small>${roleText(role())}${cloud?'':`<em class="demoRole"> · ${t('Demo','डेमो')}</em>`}</small></span>${icon('down')}</button>`:btn('register',t('Register','पंजीकरण'),'green')}
  </div></div>`
  $('#footer').innerHTML=`<div class="line flow"><div class="row flow">${me?link('about',t('About FasalMitra','फ़सलमित्र के बारे में')):''}${cloud?'':link('reset',t('Reset Demo Data','डेमो रीसेट करें'))}</div>
  ${cloud?tag('Supabase connected'):tag(memoryOnly?'Memory only · Storage blocked':t('Demo · Saved in this browser only','डेमो · सिर्फ इस ब्राउज़र में सेव'),'amber')}</div>
