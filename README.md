@@ -22,7 +22,7 @@ Demo records live in this browser profile, under this address. A different brows
 
 - Farmers can check grade A and B buying rates, start an offer for a crop, find buyers and see active offers, drafts and payment due.
 - Households can search the market, save favourites, adjust basket quantities and find the next pickup.
-- **Ask Mitra** includes immediate help in 13 languages plus Hinglish. Select **Device AI** for optional multilingual generation on a compatible device. First download is roughly 0.6–1 GB. An optional Vercel endpoint supports hosted replies. See [languages, privacy and setup](docs/Mitra.md).
+- **Ask Mitra** includes immediate help in 14 languages plus Hinglish. Select **Device AI** for optional multilingual generation on a compatible device. Allow roughly 550–610 MB for the first download. An optional Vercel endpoint supports hosted replies. See [languages, privacy and setup](docs/Mitra.md).
 
 ## What is real vs demo
 

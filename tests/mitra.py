@@ -47,9 +47,10 @@ def check(p):
         action('enter:farmer')
         layout()
         action('helpBot')
-        assert page.locator('#replyLang option').count() == 15
+        assert page.locator('#replyLang option').count() == 16
         assert page.evaluate("""Object.values(mitraPacks).every(pack=>
-          coreTopics.every(id=>pack.topics[id].title && pack.topics[id].answer))""")
+          coreTopics.every(id=>pack.topics[id].title && pack.topics[id].answer &&
+            mitraMatch(pack.topics[id].title,'market').topic===id))""")
         assert '₹20/kg' in ask('टमाटर का भाव कितना है?')
         assert 'New offer' in ask('How do I sell my potatoes?')
         assert 'Receipt' in ask('paise kab milenge')
@@ -74,6 +75,7 @@ def check(p):
         assert page.locator('#mitraLog p').count() == 1
         assert '₹30/kg' in ask('What is the price of tomatoes?')
         assert 'மையம்' in ask('எனது ஆர்டர் எங்கே?')
+        assert 'estado del pedido' in ask('¿Dónde puedo ver mi pedido?')
         assert 'Cancel order' in ask('How do I cancel?')
         assert '5%' in ask('25 kg discount?')
         assert 'heart' in ask('how to save a product?')

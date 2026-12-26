@@ -1072,7 +1072,7 @@ function transact(original,actor,command,a={}){
  return finish()
 }
 
-// The same instructions go to either model. No account records are included.
+// Online assistant instructions. The smaller browser model gets a short role-specific guide.
 function helpInstructions(audience,language){
  return [
   'You are Mitra, the multilingual help assistant for the FasalMitra produce app. The current screen is for '+audience+'.',
@@ -2365,6 +2365,15 @@ helpLanguage('as','অসমীয়া','নমস্কাৰ, মই মি�
  'মোৰ অৰ্ডাৰ ক’ত?|My orders ত কেন্দ্ৰ, সময় আৰু অৱস্থা চাওক। এয়া ডেমো।',
  'অৰ্ডাৰ বাতিল|My orders ত Ordered থাকিলে Cancel order টিপক। পিছত Report an issue বাছক।',
  'কিমান ৰেহাই?|25 কিলো বা বেছি কিনিলে 5% ৰেহাই পাব।')
+helpLanguage('es','Español','Hola, soy Mitra. ¿En qué te puedo ayudar?','Elige un tema o escribe tu pregunta.',
+ 'Vender mi cosecha|En New offer, elige el comprador, el cultivo, el peso, el precio y la hora de recogida o entrega. Revisa las condiciones antes de enviar la oferta. El comprador comprueba la calidad.',
+ 'Consultar precios|Elige el distrito y busca el producto. Los precios por kilo son de ejemplo. Cada agricultor acuerda el precio con el comprador.',
+ 'Consultar mi pago|Abre el acuerdo en My offers. El recibo muestra los kilos aceptados y el precio acordado. El pago es simulado. Si hay un error, pulsa Report an issue.',
+ 'Buscar almacenamiento|En Storage, elige un almacén e indica las fechas y el peso. Envía la solicitud y espera la aprobación.',
+ 'Comprar verduras|Elige una verdura, indica los kilos y abre Basket. Pulsa Checkout, elige la hora de recogida y confirma el pedido de prueba.',
+ 'Ver mi pedido|Abre My orders y pulsa View order para ver el estado del pedido, el centro y la hora de recogida. No se cobra dinero real.',
+ 'Cancelar un pedido|En My orders, pulsa View order. Si el estado es Ordered, pulsa Cancel order y confirma. Para otros estados, usa Report an issue.',
+ 'Descuento por cantidad|A partir de 25 kg se aplica un descuento del 5 % al subtotal de la cesta. La recogida en el centro es gratuita en la demostración.')
 
 
 // MITRA-SEARCH
@@ -2372,14 +2381,14 @@ helpLanguage('as','অসমীয়া','নমস্কাৰ, মই মি�
 // example questions, then classify by cosine similarity over words and character
 // n-grams. Low confidence queries get a choice of topics instead of a guessed answer.
 const mitraExamples={
- sell:['sell','sell my crop','how do I sell tomatoes','list produce','submit an offer','create a new offer','send my harvest','fasal bechna hai','kaise bechu','फसल कैसे बेचें','बेचना है','नया प्रस्ताव','বিক্রি','विकायचे','विक्री','বিক্ৰী','વેચવી','ਵੇਚਣਾ','விற்க','అమ్మడం','ಮಾರಾಟ','വിൽക്കണം','بیچنا','ବିକ୍ରି'],
- rates:['rates','price','current market prices','what is the rate today','how much per kg','how much for tomatoes','mandi bhav','aaj ka daam','आज का रेट','भाव','क्या दाम है','कितने रुपये किलो','कीमत','দাম','দর','भाव','किंमत','விலை','ధర','ભાવ','ਭਾਅ','ಬೆಲೆ','വില','قیمت','ଦର'],
- storage:['storage','cold store','godown','warehouse','store my crop','store my harvest','cold storage','भंडारण','गोदाम','कोल्ड स्टोरेज','গুদাম','கிடங்கு','గిడ్డంగి','ಗೋದಾಮು'],
- payment:['पैसा कब मिलेगा','मुझे पैसा कब मिलेगा','किसान को पैसा कब मिलता है','पैसे कब मिलेंगे','payment kab milegi','paise kab milenge','paisa','payment','when will i get paid','receipt','money due','not paid','payout','pending payment','paise nahi mile','paisa kab ayega','पेमेंट','भुगतान','पैसे नहीं मिले','रसीद','টাকা','पैसे','பணம்','డబ్బులు','પૈસા','ਪੈਸੇ','ಹಣ','പണം','پیسے','ଟଙ୍କା','টকা'],
- shop:['buy','how do i buy','order vegetables','place an order','basket','cart','shop','how to add vegetables','checkout','add to cart','choose pickup time','sabji kharidna hai','खरीदना है','सब्जी खरीदें','टोकरी','खरेदी','কিনতে','வாங்க','కొనాలి','ખરીદી','ਖਰੀਦ','ಖರೀದಿ','വാങ്ങാൻ','خریدنا','କିଣିବି'],
- orders:['order','track','where is my order','my order status','when can I collect my order','check my pickup','track pickup','order history','mera order','ऑर्डर की स्थिति','ऑर्डर ट्रैक','मेरा ऑर्डर','অর্ডার','ऑर्डर','ஆர்டர்','ఆర్డర్','ઓર્ડર','ਆਰਡਰ','ಆರ್ಡರ್','ഓർഡർ','آرڈر','ଅର୍ଡର','অৰ্ডাৰ'],
+ sell:['vender','vender mi cosecha','hacer una oferta','sell','sell my crop','how do I sell tomatoes','list produce','submit an offer','create a new offer','send my harvest','fasal bechna hai','kaise bechu','फसल कैसे बेचें','बेचना है','नया प्रस्ताव','বিক্রি','विकायचे','विक्री','বিক্ৰী','વેચવી','ਵੇਚਣਾ','விற்க','అమ్మడం','ಮಾರಾಟ','വിൽക്കണം','بیچنا','ବିକ୍ରି'],
+ rates:['precio','cuánto cuesta','precios','rates','price','current market prices','what is the rate today','how much per kg','how much for tomatoes','mandi bhav','aaj ka daam','आज का रेट','भाव','क्या दाम है','कितने रुपये किलो','कीमत','দাম','দর','भाव','किंमत','விலை','ధర','ભાવ','ਭਾਅ','ಬೆಲೆ','വില','قیمت','ଦର'],
+ storage:['almacén','almacenamiento','storage','cold store','godown','warehouse','store my crop','store my harvest','cold storage','भंडारण','गोदाम','कोल्ड स्टोरेज','গুদাম','கிடங்கு','గిడ్డంగి','ಗೋದಾಮು'],
+ payment:['pago','cuándo me pagan','recibo','पैसा कब मिलेगा','मुझे पैसा कब मिलेगा','किसान को पैसा कब मिलता है','पैसे कब मिलेंगे','payment kab milegi','paise kab milenge','paisa','payment','when will i get paid','receipt','money due','not paid','payout','pending payment','paise nahi mile','paisa kab ayega','पेमेंट','भुगतान','पैसे नहीं मिले','रसीद','টাকা','पैसे','பணம்','డబ్బులు','પૈસા','ਪੈਸੇ','ಹಣ','പണം','پیسے','ଟଙ୍କା','টকা'],
+ shop:['comprar','hacer un pedido','cesta','verduras','buy','how do i buy','order vegetables','place an order','basket','cart','shop','how to add vegetables','checkout','add to cart','choose pickup time','sabji kharidna hai','खरीदना है','सब्जी खरीदें','टोकरी','खरेदी','কিনতে','வாங்க','కొనాలి','ખરીદી','ਖਰੀਦ','ಖರೀದಿ','വാങ്ങാൻ','خریدنا','କିଣିବି'],
+ orders:['pedido','ver mi pedido','dónde está mi pedido','estado del pedido','seguimiento','order','track','where is my order','my order status','when can I collect my order','check my pickup','track pickup','order history','mera order','ऑर्डर की स्थिति','ऑर्डर ट्रैक','मेरा ऑर्डर','অর্ডার','ऑर्डर','ஆர்டர்','ఆర్డర్','ઓર્ડર','ਆਰਡਰ','ಆರ್ಡರ್','ഓർഡർ','آرڈر','ଅର୍ଡର','অৰ্ডাৰ'],
  cancel:['cancel','how to cancel my order','cancel my pickup','cancel order','order cancel','order hatao','रद्द','ऑर्डर कैंसिल','बंद करना है','বাতিল','रद्द','ரத்து','రద్దు','રદ','ਰੱਦ','ರದ್ದು','റദ്ദാക്കുക','منسوخ','ବାତିଲ'],
- discount:['bulk discount','save money','5 percent discount','25 kg','chhoot','छूट','डिस्काउंट','ছাড়','सूट','தள்ளுபடி','తగ్గింపు','છૂટ','ਛੋਟ','ರಿಯಾಯಿತಿ','കിഴിവ്','چھوٹ','ରିହାତି','ৰেহাই'],
+ discount:['descuento','bulk discount','save money','5 percent discount','25 kg','chhoot','छूट','डिस्काउंट','ছাড়','सूट','தள்ளுபடி','తగ్గింపు','છૂટ','ਛੋਟ','ರಿಯಾಯಿತಿ','കിഴിവ്','چھوٹ','ରିହାତି','ৰেহাই'],
  saved:['save a product','save a vegetable','heart','what does the heart do','favourite','favorite','saved items','पसंद','दिल का निशान','सेव कैसे करें'],
  quantity:['change quantity','adjust kg','edit basket','change the weight','remove item','clear basket','cart quantity','वजन बदलना','मात्रा बदलें','टोकरी खाली'],
  pickup:['delivery available','home delivery','delivery fee','pickup fees','how can I pay','cash on delivery','होम डिलीवरी','घर पर','डिलीवरी चार्ज','भुगतान कैसे करें'],
@@ -2390,7 +2399,7 @@ const mitraExamples={
  bulk:['wholesale','business buyer','bulk quote','buy in bulk','थोक','व्यापार'],
  register:['register','sign up','create account','registration','नया खाता','पंजीकरण'],
  dispute:['refund','रिफंड','something went wrong','complaint','raise dispute','report issue','शिकायत','समस्या'],
- greet:['hello','hi','hey','namaste','नमस्ते','हेलो','नमस्कार','வணக்கம்','سلام','నమస్కారం','નમસ્તે','നമസ്കാരം','নমস্কার','ನಮಸ್ಕಾರ']
+ greet:['hola','hello','hi','hey','namaste','नमस्ते','हेलो','नमस्कार','வணக்கம்','سلام','నమస్కారం','નમસ્તે','നമസ്കാരം','নমস্কার','ನಮಸ್ಕಾರ']
 }
 const mitraMore={
  saved:['Saved vegetables','Tap the heart on a vegetable in Market. Choose Saved to see your favourites. Tap the heart again to remove it.','पसंदीदा सब्ज़ियाँ','बाज़ार में सब्ज़ी के दिल के निशान पर टैप करें। सूची देखने के लिए पसंद चुनें। हटाने के लिए दोबारा दिल पर टैप करें।'],
@@ -2410,13 +2419,14 @@ const languageScripts=[
  ['or',/\p{Script=Oriya}/u],['mr',/कसे|कशी|आहे|माझ|पैसे कधी|आजचा|मिळ|पिकाचा|विकाय|विक्री|भाजी/],
  ['hi',/\p{Script=Devanagari}/u],['as',/[ৰৱ]|মোৰ|কেনেকৈ/],['bn',/\p{Script=Bengali}/u],
  ['ur',/\p{Script=Arabic}/u],['hi-Latn',/\b(kaise|mera|mere|meri|kya|kahan|hai|karu|bhav|bechu|paise|kharidu|fasal|sabzi|kitna|kab|mausam|tamatar|chahiye|namaste)\b/i],
+ ['es',/[¿¡ñ]|\b(hola|vender|oferta|pedido|pedidos|comprar|cesta|cuánto|recibo|pago|almacén|almacenamiento|precios?|descuento|verduras|cosecha|cancelar|dónde|tomates?|cebollas?|patatas?)\b/iu],
  ['en',/[a-z]/i]
 ]
 const mitraCropWords=[
- ['tomato','tomatoes','tamatar','टमाटर','टोमॅटो','টমেটো','தக்காளி','టమాటా','ટામેટા','ਟਮਾਟਰ','ಟೊಮೆಟೊ','തക്കാളി','ٹماٹر','ଟମାଟୋ','বিলাহী'],
- ['potato','potatoes','aloo','aalu','आलू','बटाटा','আলু','உருளைக்கிழங்கு','బంగాళదుంప','બટાકા','ਆਲੂ','ಆಲೂಗಡ್ಡೆ','ഉരുളക്കിഴങ്ങ്','آلو','ଆଳୁ'],
- ['onions','onion','pyaaz','pyaz','प्याज','प्याज़','कांदा','পেঁয়াজ','வெங்காயம்','ఉల్లి','ડુંગળી','ਪਿਆਜ਼','ಈರುಳ್ಳಿ','ഉള്ളി','پیاز','ପିଆଜ'],
- ['gobhi','gobi','गोभी'],['gajar'],['shimla mirch'],['baingan'],['kheera'],['palak']
+ ['tomate','tomato','tomatoes','tamatar','टमाटर','टोमॅटो','টমেটো','தக்காளி','టమాటా','ટામેટા','ਟਮਾਟਰ','ಟೊಮೆಟೊ','തക്കാളി','ٹماٹر','ଟମାଟୋ','বিলাহী'],
+ ['patata','papa','potato','potatoes','aloo','aalu','आलू','बटाटा','আলু','உருளைக்கிழங்கு','బంగాళదుంప','બટાકા','ਆਲੂ','ಆಲೂಗಡ್ಡೆ','ഉരുളക്കിഴങ്ങ്','آلو','ଆଳୁ'],
+ ['cebolla','onions','onion','pyaaz','pyaz','प्याज','प्याज़','कांदा','পেঁয়াজ','வெங்காயம்','ఉల్లి','ડુંગળી','ਪਿਆਜ਼','ಈರುಳ್ಳಿ','ഉള്ളി','پیاز','ପିଆଜ'],
+ ['coliflor','gobhi','gobi','गोभी'],['zanahoria','gajar'],['pimiento','shimla mirch'],['berenjena','baingan'],['pepino','kheera'],['espinaca','palak']
 ]
 function mitraCropId(q){
  const match=products.findIndex((item,i)=>[...item.slice(0,2),...mitraCropWords[i]].some(word=>q.toLowerCase().normalize().includes(word.toLowerCase().normalize())))
@@ -2471,7 +2481,7 @@ function mitraMatch(text,who,previous){
  let topic=classifyHelp(text)
  // Give cancellations priority over generic order questions.
  if(/cancel|रद्द|कैंसिल|বাতিল|ரத்து|రద్దు|રદ|ਰੱਦ|ರದ್ದು|റദ്ദ|منسوخ|ବାତିଲ/iu.test(text))topic='cancel'
- else if(/discount|chhoot|छूट|छुट|सूट|ತಗ್ಗು|ছাড়|தள்ளுபடி|తగ్గింపు|છૂટ|ਛੋਟ|ರಿಯಾಯಿತಿ|കിഴിവ്|چھوٹ|ରିହାତି/iu.test(text))topic='discount'
+ else if(/descuento|discount|chhoot|छूट|छुट|सूट|ತಗ್ಗು|ছাড়|தள்ளுபடி|తగ్గింపు|છૂટ|ਛੋਟ|ರಿಯಾಯಿತಿ|കിഴിവ്|چھوٹ|ରିହାତି/iu.test(text))topic='discount'
  else if(cropId&&(!topic||previous==='rates'&&topic==='greet'||/price|rates?|cost|bhav|bhaav|daam|भाव|दाम|कीमत|रेट|দাম|விலை|ధర|ಬೆಲೆ/iu.test(text)))topic='rates'
  if(who==='consumer'&&topic==='payment')topic='orders'
  if(who==='consumer'&&topic==='network')topic='pickup'
@@ -2482,29 +2492,86 @@ function mitraMatch(text,who,previous){
 
 
 // MITRA-AI
-// Optional generation. No prompts are sent to a host in local or device mode.
+// Keep downloads and inference off the UI thread. The worker has no account
+// data. Its source is embedded so the standalone HTML uses the same code.
 let mitraGenerator,mitraLocalTask
-async function mitraDevice(progress){
- if(mitraGenerator)return mitraGenerator
- if(!mitraLocalTask){
-  mitraLocalTask=(async()=>{
-   let adapter
-   try{adapter=await navigator.gpu?.requestAdapter()}catch{/* Fall back to WebAssembly. */}
-   const gpu=!!adapter?.features.has('shader-f16')
-   const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js')
-   env.allowLocalModels=false
-   env.backends.onnx.wasm.numThreads=1
-   return pipeline('text-generation','onnx-community/Qwen3-0.6B-ONNX',{
-    revision:'79346d370dfae34801d26993fda9ae2372900fd0',
-    device:gpu?'webgpu':'wasm',dtype:gpu?'q4f16':'q4',
-    progress_callback:e=>{
-     if(e.status==='progress'&&e.file.endsWith('.onnx')&&e.total)progress(Math.floor(100*e.loaded/e.total))
-    }
-   })
-  })().finally(()=>mitraLocalTask=null)
+async function mitraDeviceThread(){
+ let model
+ self.onmessage=async ({data})=>{
+  try{
+   if(data.load){
+    let adapter
+    try{adapter=await navigator.gpu?.requestAdapter()}catch{/* Use the CPU. */}
+    const gpu=!!adapter?.features.has('shader-f16')
+    const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js')
+    env.allowLocalModels=false
+    env.backends.onnx.wasm.numThreads=1
+    let last=-1
+    const name=gpu?'onnx-community/Qwen3-0.6B-ONNX':'onnx-community/Qwen2.5-0.5B-Instruct'
+    model=await pipeline('text-generation',name,{
+     revision:gpu?'79346d370dfae34801d26993fda9ae2372900fd0':'22942cb7d7ba4cc81bb4673549ca4d4614469b5e',
+     device:gpu?'webgpu':'wasm',dtype:gpu?'q4f16':'q8',
+     progress_callback:e=>{
+      if(e.status!=='progress'||!e.file?.endsWith('.onnx')||!e.total)return
+      const percent=Math.floor(100*e.loaded/e.total)
+      if(last!==percent)self.postMessage({percent:last=percent})
+     }
+    })
+    self.postMessage({ready:true})
+   }else{
+    const prompt=model.tokenizer.apply_chat_template(data.messages,{
+     tokenize:false,add_generation_prompt:true,enable_thinking:false
+    })
+    const result=await model(prompt,{max_new_tokens:110,do_sample:false,return_full_text:false})
+    const answer=result[0].generated_text.replace(/<think>[\s\S]*?(?:<\/think>|$)/gi,'').trim()
+    self.postMessage({answer})
+   }
+  }catch{self.postMessage({failed:true})}
  }
- mitraGenerator=await mitraLocalTask
- return mitraGenerator
+}
+function mitraDevice(progress){
+ if(mitraGenerator)return Promise.resolve(mitraGenerator)
+ if(mitraLocalTask)return mitraLocalTask
+ mitraLocalTask=new Promise((resolve,reject)=>{
+  const code='('+mitraDeviceThread.toString()+')()'
+  const url=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+  let worker
+  try{worker=new Worker(url,{type:'module'})}finally{URL.revokeObjectURL(url)}
+  let pending
+  function stop(){
+   worker.terminate()
+   mitraGenerator=null
+   const error=Error('Device AI unavailable')
+   pending?.reject(error)
+   pending=null
+   reject(error)
+  }
+  worker.onerror=stop
+  worker.onmessage=({data})=>{
+   if(data.percent!=null)return progress(data.percent)
+   if(data.ready){
+    mitraGenerator=(messages,signal)=>new Promise((done,fail)=>{
+     if(pending||signal.aborted)return fail(Error('Device is busy'))
+     pending={resolve:done,reject:fail}
+     worker.postMessage({messages})
+    })
+    resolve(mitraGenerator)
+   }else if(pending){
+    if(data.answer)pending.resolve(data.answer)
+    else pending.reject(Error('No reply'))
+    pending=null
+   }else stop()
+  }
+  worker.postMessage({load:true})
+ }).finally(()=>mitraLocalTask=null)
+ return mitraLocalTask
+}
+function deviceInstructions(audience,language){
+ const sell='A farmer can check sample crop rates on My farm and choose New offer to sell produce to a buyer. The buyer checks weight and quality. Look in My offers for receipts. Storage lists warehouses.'
+ const shop='A customer adds produce to Basket, uses Checkout and chooses a centre pickup time. Orders from 25 kg get 5% off. To check an order, tap My orders then View order. Cancellation is possible only while Ordered. Pickup only, no home delivery.'
+ const facts=audience==='farmer'?sell:audience==='consumer'?shop:sell+' '+shop
+ const target=language==='auto'?'the language of the question':language
+ return 'You are a helpful assistant. Answer in '+target+'. Use this FasalMitra guide. '+facts+' Payments are simulated. Do not request personal information. Give a short answer.'
 }
 async function mitraGenerate(mode,audience,language,messages,signal){
  if(mode==='online'){
@@ -2517,15 +2584,10 @@ async function mitraGenerate(mode,audience,language,messages,signal){
   if(typeof data.answer!=='string'||!data.answer.trim())throw Error('No reply')
   return data.answer
  }
- const model=mitraGenerator
- const prompt=model.tokenizer.apply_chat_template([
-  {role:'system',content:helpInstructions(audience,language)},
+ return mitraGenerator([
+  {role:'system',content:deviceInstructions(audience,language)},
   ...messages.slice(-3)
- ],{tokenize:false,add_generation_prompt:true,enable_thinking:false})
- const result=await model(prompt,{max_new_tokens:196,do_sample:false,return_full_text:false})
- const answer=result[0].generated_text.replace(/<think>[\s\S]*?(?:<\/think>|$)/gi,'').trim()
- if(!answer)throw Error('No reply')
- return answer
+ ],signal)
 }
 
 
@@ -2692,7 +2754,7 @@ function showMitraMode(){
  const online=m.mode==='online'
  const target=$('#modeHelp')
  if(device){
-  target.innerHTML=`<p>${t('Run multilingual Qwen on this device. Download about 0.6–1 GB once. Use Wi-Fi and a device with spare memory.','इस डिवाइस पर बहुभाषी Qwen चलाएँ। लगभग 0.6–1 GB डाउनलोड होगा। वाई-फाई और पर्याप्त मेमोरी चाहिए।')}</p>
+  target.innerHTML=`<p>${t('Run multilingual Qwen on this device. Download about 550–610 MB. Use Wi-Fi and a device with spare memory.','इस डिवाइस पर बहुभाषी Qwen चलाएँ। लगभग 550–610 MB डाउनलोड होगा। वाई-फाई और पर्याप्त मेमोरी चाहिए।')}</p>
    <button data-chat="download" class="btn soft" ${m.loading?'disabled':''}>${m.loading?mitraLoadingText():t('Load device AI','डिवाइस AI लोड करें')}</button>`
  }else{
   target.textContent=online?t('AI replies in your language. OpenAI receives your question and up to two previous exchanges.','आपकी भाषा में AI सहायता। सवाल और पिछली दो बातचीत OpenAI को भेजी जाएँगी।'):
@@ -2744,7 +2806,10 @@ async function askMitra(raw,quick){
  let timer
  try{
   const extended=!mitraPacks[code]
-  if(model&&(!quick||extended)&&!(topic==='rates'&&cropId)){
+  // Use the verified steps for a direct match, including on slower phones.
+  const exact=m.mode==='device'&&!extended&&mitraPacks[code].topics[topic]&&
+   (m.language!=='auto'||code!=='en'||/\b(my|how|where|can|what|order|cancel|payment|price|sell|buy|shop|storage)\b/i.test(text))
+  if(model&&!exact&&(!quick||extended)&&!(topic==='rates'&&cropId)){
    const messages=m.turns.slice(-5).map(({role,content})=>({role,content:content.slice(0,800)}))
    const language=m.language==='auto'?'auto':mitraLanguages.get(m.language)
    if(m.mode==='online')timer=setTimeout(()=>controller.abort(),24000)
@@ -2764,7 +2829,7 @@ async function askMitra(raw,quick){
  }
 }
 function mitraVoice(code=mitraLoc()){
- return code==='hi-Latn'?'hi-IN':mitraPacks[code]?code+'-IN':code
+ return code==='hi-Latn'?'hi-IN':code==='es'?'es-ES':mitraPacks[code]?code+'-IN':code
 }
 function dictateMitra(){
  const m=mitraSession

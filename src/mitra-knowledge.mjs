@@ -1,4 +1,4 @@
-// The same instructions go to either model. No account records are included.
+// Online assistant instructions. The smaller browser model gets a short role-specific guide.
 export function helpInstructions(audience,language){
  return [
   'You are Mitra, the multilingual help assistant for the FasalMitra produce app. The current screen is for '+audience+'.',

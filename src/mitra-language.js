@@ -136,3 +136,12 @@ helpLanguage('as','অসমীয়া','নমস্কাৰ, মই মি�
  'মোৰ অৰ্ডাৰ ক’ত?|My orders ত কেন্দ্ৰ, সময় আৰু অৱস্থা চাওক। এয়া ডেমো।',
  'অৰ্ডাৰ বাতিল|My orders ত Ordered থাকিলে Cancel order টিপক। পিছত Report an issue বাছক।',
  'কিমান ৰেহাই?|25 কিলো বা বেছি কিনিলে 5% ৰেহাই পাব।')
+helpLanguage('es','Español','Hola, soy Mitra. ¿En qué te puedo ayudar?','Elige un tema o escribe tu pregunta.',
+ 'Vender mi cosecha|En New offer, elige el comprador, el cultivo, el peso, el precio y la hora de recogida o entrega. Revisa las condiciones antes de enviar la oferta. El comprador comprueba la calidad.',
+ 'Consultar precios|Elige el distrito y busca el producto. Los precios por kilo son de ejemplo. Cada agricultor acuerda el precio con el comprador.',
+ 'Consultar mi pago|Abre el acuerdo en My offers. El recibo muestra los kilos aceptados y el precio acordado. El pago es simulado. Si hay un error, pulsa Report an issue.',
+ 'Buscar almacenamiento|En Storage, elige un almacén e indica las fechas y el peso. Envía la solicitud y espera la aprobación.',
+ 'Comprar verduras|Elige una verdura, indica los kilos y abre Basket. Pulsa Checkout, elige la hora de recogida y confirma el pedido de prueba.',
+ 'Ver mi pedido|Abre My orders y pulsa View order para ver el estado del pedido, el centro y la hora de recogida. No se cobra dinero real.',
+ 'Cancelar un pedido|En My orders, pulsa View order. Si el estado es Ordered, pulsa Cancel order y confirma. Para otros estados, usa Report an issue.',
+ 'Descuento por cantidad|A partir de 25 kg se aplica un descuento del 5 % al subtotal de la cesta. La recogida en el centro es gratuita en la demostración.')

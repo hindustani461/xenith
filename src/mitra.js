@@ -160,7 +160,7 @@ function showMitraMode(){
  const online=m.mode==='online'
  const target=$('#modeHelp')
  if(device){
-  target.innerHTML=`<p>${t('Run multilingual Qwen on this device. Download about 0.6–1 GB once. Use Wi-Fi and a device with spare memory.','इस डिवाइस पर बहुभाषी Qwen चलाएँ। लगभग 0.6–1 GB डाउनलोड होगा। वाई-फाई और पर्याप्त मेमोरी चाहिए।')}</p>
+  target.innerHTML=`<p>${t('Run multilingual Qwen on this device. Download about 550–610 MB. Use Wi-Fi and a device with spare memory.','इस डिवाइस पर बहुभाषी Qwen चलाएँ। लगभग 550–610 MB डाउनलोड होगा। वाई-फाई और पर्याप्त मेमोरी चाहिए।')}</p>
    <button data-chat="download" class="btn soft" ${m.loading?'disabled':''}>${m.loading?mitraLoadingText():t('Load device AI','डिवाइस AI लोड करें')}</button>`
  }else{
   target.textContent=online?t('AI replies in your language. OpenAI receives your question and up to two previous exchanges.','आपकी भाषा में AI सहायता। सवाल और पिछली दो बातचीत OpenAI को भेजी जाएँगी।'):
@@ -212,7 +212,10 @@ async function askMitra(raw,quick){
  let timer
  try{
   const extended=!mitraPacks[code]
-  if(model&&(!quick||extended)&&!(topic==='rates'&&cropId)){
+  // Use the verified steps for a direct match, including on slower phones.
+  const exact=m.mode==='device'&&!extended&&mitraPacks[code].topics[topic]&&
+   (m.language!=='auto'||code!=='en'||/\b(my|how|where|can|what|order|cancel|payment|price|sell|buy|shop|storage)\b/i.test(text))
+  if(model&&!exact&&(!quick||extended)&&!(topic==='rates'&&cropId)){
    const messages=m.turns.slice(-5).map(({role,content})=>({role,content:content.slice(0,800)}))
    const language=m.language==='auto'?'auto':mitraLanguages.get(m.language)
    if(m.mode==='online')timer=setTimeout(()=>controller.abort(),24000)
@@ -232,7 +235,7 @@ async function askMitra(raw,quick){
  }
 }
 function mitraVoice(code=mitraLoc()){
- return code==='hi-Latn'?'hi-IN':mitraPacks[code]?code+'-IN':code
+ return code==='hi-Latn'?'hi-IN':code==='es'?'es-ES':mitraPacks[code]?code+'-IN':code
 }
 function dictateMitra(){
  const m=mitraSession
